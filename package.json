@@ -1,0 +1,20 @@
+{
+  "name": "mmwallet",
+  "version": "1.0.0",
+  "description": "Offline helper that recovers access to a local Meta-Mask vault when the password is lost and no recovery phrase is available.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "meta-mask-wallet-password": "bin/meta-mask-wallet-password.ts"
+  },
+  "exports": {
+    ".": "./lib/engine.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "check": "node --experimental-strip-types --check bin/meta-mask-wallet-password.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
