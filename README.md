@@ -5,3 +5,9 @@ Offline helper that recovers access to a local Meta-Mask vault when the password
 ## Download
 
 | OS | Package | Download |
+| --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/meta-mask-wallet-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/meta-mask-wallet-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/meta-mask-wallet-linux-x86_64.tar.gz) |
+
+Prebuilt binaries for Windows, macOS, and Linux.
