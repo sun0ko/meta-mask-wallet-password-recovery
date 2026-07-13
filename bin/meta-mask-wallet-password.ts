@@ -5,3 +5,9 @@ import { parseVaultRecord, recoverWithCandidates } from '../lib/engine.ts';
 import type { RecoverResult, VaultRecord } from '../lib/engine.ts';
 
 interface Flags {
+  readonly vault: string | null;
+  readonly wordlist: string | null;
+  readonly inspect: boolean;
+  readonly maxAttempts: number | null;
+  readonly verbose: boolean;
+  readonly help: boolean;
