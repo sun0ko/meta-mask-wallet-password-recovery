@@ -11,3 +11,10 @@ interface Flags {
   readonly maxAttempts: number | null;
   readonly verbose: boolean;
   readonly help: boolean;
+}
+
+const USAGE = [
+  'meta-mask-wallet-password — offline local vault password recovery helper',
+  '',
+  'Usage:',
+  '  meta-mask-wallet-password --vault <file.json> [--wordlist <file.txt>]',
