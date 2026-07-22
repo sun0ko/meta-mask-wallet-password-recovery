@@ -11,3 +11,9 @@ import {
 import { formatAccounts, maskAddress } from '../lib/format.ts';
 
 const SALT = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
+const IV = '0f1e2d3c4b5a69788796a5b4c3d2e1f0';
+const ITERATIONS = 1000;
+const PASS = 'vault-open-42';
+
+function buildKeyring(address: string): string {
+  return JSON.stringify({
