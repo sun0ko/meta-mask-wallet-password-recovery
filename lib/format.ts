@@ -12,3 +12,10 @@ export function formatAccounts(accounts: readonly KeyringAccount[]): string {
     return '  (no accounts found)';
   }
   return accounts
+    .map((account, index) => {
+      const label = account.name.length > 0 ? account.name : 'unnamed account';
+      return `  ${index + 1}. ${maskAddress(account.address)}  ${account.type}  ${label}`;
+    })
+    .join('\n');
+}
+
