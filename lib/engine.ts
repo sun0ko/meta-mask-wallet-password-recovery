@@ -5,3 +5,9 @@ export interface VaultData {
   readonly iv: string;
   readonly data: string;
   readonly iterations: number;
+}
+
+export interface VaultRecord {
+  readonly version: number;
+  readonly keyring: string;
+  readonly vault: VaultData;
