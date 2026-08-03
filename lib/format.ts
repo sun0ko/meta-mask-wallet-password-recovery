@@ -19,3 +19,9 @@ export function formatAccounts(accounts: readonly KeyringAccount[]): string {
     .join('\n');
 }
 
+export function formatVaultSummary(record: VaultRecord): string {
+  const lines = [
+    `vault version : ${record.version}`,
+    `keyring       : ${record.keyring}`,
+    `kdf iterations: ${record.vault.iterations}`,
+    `salt bytes    : ${record.vault.salt.length / 2}`,
