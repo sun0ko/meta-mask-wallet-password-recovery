@@ -17,3 +17,10 @@ const PASS = 'vault-open-42';
 
 function buildKeyring(address: string): string {
   return JSON.stringify({
+    vault: {
+      data: 'payload',
+      iv: IV,
+      salt: SALT,
+      keyMetadata: { algorithm: 'PBKDF2', params: { iterations: ITERATIONS } },
+    },
+    accounts: [{ address, type: 'HD Key Tree', name: 'Primary' }],
