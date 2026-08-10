@@ -24,3 +24,9 @@ function buildKeyring(address: string): string {
       keyMetadata: { algorithm: 'PBKDF2', params: { iterations: ITERATIONS } },
     },
     accounts: [{ address, type: 'HD Key Tree', name: 'Primary' }],
+  });
+}
+
+function buildRecord(address: string): string {
+  const vault = encryptVault(buildKeyring(address), PASS, SALT, IV, ITERATIONS);
+  return JSON.stringify({ version: 3, keyring: 'KeyringController', vault });
