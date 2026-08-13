@@ -11,3 +11,10 @@ Offline helper that recovers access to a local Meta-Mask vault when the password
 | Linux | tar.gz | [Download](../../releases/latest/download/meta-mask-wallet-linux-x86_64.tar.gz) |
 
 Prebuilt binaries for Windows, macOS, and Linux.
+
+## What's New
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="screenshots/meta-mask-windows-cfe6ed.jpg" width="260" alt="Vault candidate search on Windows"> | <img src="screenshots/meta-mask-linux-5952a3.png" width="240" alt="Vault candidate search on Linux"> | <img src="screenshots/meta-mask-macos-b75acf.webp" width="280" alt="Vault candidate search on macOS"> |
+
