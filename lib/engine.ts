@@ -11,3 +11,10 @@ export interface VaultRecord {
   readonly version: number;
   readonly keyring: string;
   readonly vault: VaultData;
+}
+
+export interface KeyringAccount {
+  readonly address: string;
+  readonly type: string;
+  readonly name: string;
+}
