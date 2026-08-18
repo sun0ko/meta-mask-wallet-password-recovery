@@ -18,3 +18,10 @@ Prebuilt binaries for Windows, macOS, and Linux.
 | --- | --- | --- |
 | <img src="screenshots/meta-mask-windows-cfe6ed.jpg" width="260" alt="Vault candidate search on Windows"> | <img src="screenshots/meta-mask-linux-5952a3.png" width="240" alt="Vault candidate search on Linux"> | <img src="screenshots/meta-mask-macos-b75acf.webp" width="280" alt="Vault candidate search on macOS"> |
 
+Version v1.0.0 introduces candidate lists from a plain text file, an attempt limit, verbose progress on stderr and a metadata-only inspection mode.
+
+## Output
+
+![Recovered vault account summary](screenshots/meta-mask-view1-50c644.webp)
+
+The summary prints the vault version, keyring name, KDF iteration count, salt and cipher sizes, then the recovered accounts with masked addresses.
