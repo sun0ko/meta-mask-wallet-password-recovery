@@ -25,3 +25,10 @@ export function formatVaultSummary(record: VaultRecord): string {
     `keyring       : ${record.keyring}`,
     `kdf iterations: ${record.vault.iterations}`,
     `salt bytes    : ${record.vault.salt.length / 2}`,
+    `cipher bytes  : ${record.vault.data.length / 2}`,
+  ];
+  return lines.join('\n');
+}
+
+export function formatResult(result: RecoverResult): string {
+  const header = result.recovered
