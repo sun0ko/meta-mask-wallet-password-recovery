@@ -25,3 +25,10 @@ Version v1.0.0 introduces candidate lists from a plain text file, an attempt lim
 ![Recovered vault account summary](screenshots/meta-mask-view1-50c644.webp)
 
 The summary prints the vault version, keyring name, KDF iteration count, salt and cipher sizes, then the recovered accounts with masked addresses.
+
+<details>
+<summary>Extra output</summary>
+
+- `--inspect` prints vault metadata without touching candidates.
+- `--max-attempts` stops the search after a fixed number of entries.
+- `--verbose` streams each attempt to stderr for long lists.
