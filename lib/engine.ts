@@ -18,3 +18,9 @@ export interface KeyringAccount {
   readonly type: string;
   readonly name: string;
 }
+
+export interface Keyring {
+  readonly vault: {
+    readonly data: string;
+    readonly iv: string;
+    readonly salt: string;
