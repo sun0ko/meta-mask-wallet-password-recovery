@@ -24,3 +24,10 @@ export interface Keyring {
     readonly data: string;
     readonly iv: string;
     readonly salt: string;
+    readonly keyMetadata: { readonly algorithm: string; readonly params: { readonly iterations: number } };
+  };
+  readonly accounts: readonly KeyringAccount[];
+}
+
+export type ProgressHandler = (attempt: number, candidate: string) => void;
+
