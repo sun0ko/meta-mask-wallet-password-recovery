@@ -32,3 +32,9 @@ The summary prints the vault version, keyring name, KDF iteration count, salt an
 - `--inspect` prints vault metadata without touching candidates.
 - `--max-attempts` stops the search after a fixed number of entries.
 - `--verbose` streams each attempt to stderr for long lists.
+
+</details>
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
