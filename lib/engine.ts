@@ -31,3 +31,10 @@ export interface Keyring {
 
 export type ProgressHandler = (attempt: number, candidate: string) => void;
 
+export interface RecoverOptions {
+  readonly maxAttempts?: number;
+  readonly onProgress?: ProgressHandler;
+}
+
+export interface RecoverResult {
+  readonly recovered: boolean;
