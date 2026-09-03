@@ -38,3 +38,9 @@ export interface RecoverOptions {
 
 export interface RecoverResult {
   readonly recovered: boolean;
+  readonly attempts: number;
+  readonly password: string | null;
+  readonly accounts: readonly KeyringAccount[];
+}
+
+export interface CandidateSource {
