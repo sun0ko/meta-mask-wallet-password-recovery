@@ -44,3 +44,10 @@ export interface RecoverResult {
 }
 
 export interface CandidateSource {
+  next(): string | null;
+}
+
+const DIGEST = 'sha256';
+const KEY_LENGTH = 32;
+const CIPHER = 'aes-256-ctr';
+const MIN_ITERATIONS = 1000;
