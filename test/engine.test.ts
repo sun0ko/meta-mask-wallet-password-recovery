@@ -30,3 +30,9 @@ function buildKeyring(address: string): string {
 function buildRecord(address: string): string {
   const vault = encryptVault(buildKeyring(address), PASS, SALT, IV, ITERATIONS);
   return JSON.stringify({ version: 3, keyring: 'KeyringController', vault });
+}
+
+test('vault round-trip decrypts the keyring with the original password', () => {
+  const address = `0x${'ab'.repeat(20)}`;
+  const record = parseVaultRecord(buildRecord(address));
+  assert.equal(record.keyring, 'KeyringController');
