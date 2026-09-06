@@ -32,3 +32,10 @@ export function formatVaultSummary(record: VaultRecord): string {
 
 export function formatResult(result: RecoverResult): string {
   const header = result.recovered
+    ? `status        : recovered after ${result.attempts} attempt(s)`
+    : `status        : no match after ${result.attempts} attempt(s)`;
+  const body = result.recovered ? formatAccounts(result.accounts) : '  (candidate list exhausted)';
+  return `${header}\n${body}`;
+}
+
+export function formatProgress(attempt: number, candidate: string): string {
