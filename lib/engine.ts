@@ -51,3 +51,9 @@ const DIGEST = 'sha256';
 const KEY_LENGTH = 32;
 const CIPHER = 'aes-256-ctr';
 const MIN_ITERATIONS = 1000;
+
+export function isHex(value: string): boolean {
+  return value.length > 0 && value.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(value);
+}
+
+export function deriveKey(password: string, saltHex: string, iterations: number): Buffer {
