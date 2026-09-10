@@ -39,3 +39,10 @@ export function formatResult(result: RecoverResult): string {
 }
 
 export function formatProgress(attempt: number, candidate: string): string {
+  const shown = candidate.length > 24 ? `${candidate.slice(0, 24)}…` : candidate;
+  return `attempt ${attempt}: ${shown}`;
+}
+
+export function formatReport(record: VaultRecord, result: RecoverResult): string {
+  return `${formatVaultSummary(record)}\n${formatResult(result)}`;
+}
