@@ -38,3 +38,10 @@ The summary prints the vault version, keyring name, KDF iteration count, salt an
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## Development
+
+```text
+package.json
+bin/meta-mask-wallet-password.ts
+lib/engine.ts
