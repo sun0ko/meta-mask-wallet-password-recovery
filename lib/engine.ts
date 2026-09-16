@@ -57,3 +57,10 @@ export function isHex(value: string): boolean {
 }
 
 export function deriveKey(password: string, saltHex: string, iterations: number): Buffer {
+  if (!Number.isInteger(iterations) || iterations < MIN_ITERATIONS) {
+    throw new RangeError(`iterations must be an integer >= ${MIN_ITERATIONS}`);
+  }
+  if (!isHex(saltHex)) {
+    throw new RangeError('salt must be an even-length hex string');
+  }
+  return pbkdf2Sync(password, Buffer.from(saltHex, 'hex'), iterations, KEY_LENGTH, DIGEST);
