@@ -45,3 +45,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 package.json
 bin/meta-mask-wallet-password.ts
 lib/engine.ts
+lib/format.ts
+test/engine.test.ts
+```
+
+Run the local checks with the Node 22 type stripping flag:
+
+```sh
