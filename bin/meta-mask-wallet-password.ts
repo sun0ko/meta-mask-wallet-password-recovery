@@ -24,3 +24,10 @@ const USAGE = [
   '  --vault <path>        local vault JSON exported from the browser profile',
   '  --wordlist <path>     newline separated candidate list, one per line',
   '  --max-attempts <n>    stop after n candidates',
+  '  --inspect             print vault metadata without running candidates',
+  '  --verbose             stream each candidate attempt to stderr',
+  '  --help                show this message',
+].join('\n');
+
+function parseFlags(argv: readonly string[]): Flags {
+  let vault: string | null = null;
