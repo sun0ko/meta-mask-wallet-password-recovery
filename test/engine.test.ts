@@ -36,3 +36,10 @@ test('vault round-trip decrypts the keyring with the original password', () => {
   const address = `0x${'ab'.repeat(20)}`;
   const record = parseVaultRecord(buildRecord(address));
   assert.equal(record.keyring, 'KeyringController');
+  const plaintext = decryptVault(record.vault, PASS);
+  const keyring = parseKeyring(plaintext);
+  assert.equal(keyring.accounts.length, 1);
+  assert.equal(keyring.accounts[0].address, address);
+  assert.equal(keyring.accounts[0].type, 'HD Key Tree');
+  assert.notEqual(fingerprint(plaintext), fingerprint(buildKeyring(`0x${'cd'.repeat(20)}`)));
+});
