@@ -64,3 +64,9 @@ export function deriveKey(password: string, saltHex: string, iterations: number)
     throw new RangeError('salt must be an even-length hex string');
   }
   return pbkdf2Sync(password, Buffer.from(saltHex, 'hex'), iterations, KEY_LENGTH, DIGEST);
+}
+
+export function encryptVault(plaintext: string, password: string, saltHex: string, ivHex: string, iterations: number): VaultData {
+  if (!isHex(ivHex) || ivHex.length !== 32) {
+    throw new RangeError('iv must be 16 bytes of hex');
+  }
