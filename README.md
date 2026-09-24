@@ -52,3 +52,9 @@ test/engine.test.ts
 Run the local checks with the Node 22 type stripping flag:
 
 ```sh
+node --experimental-strip-types --check bin/meta-mask-wallet-password.ts
+node --experimental-strip-types --test
+```
+
+Example invocation against a local vault export:
+
