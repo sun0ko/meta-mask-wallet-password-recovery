@@ -49,3 +49,10 @@ test('recovery finds the matching candidate and reports attempts', () => {
   const record = parseVaultRecord(buildRecord(address));
   const seen: number[] = [];
   const result = recoverWithCandidates(record, ['wrong-one', 'wrong-two', PASS, 'never-tried'], {
+    onProgress: (attempt) => seen.push(attempt),
+  });
+  assert.equal(result.recovered, true);
+  assert.equal(result.attempts, 3);
+  assert.equal(result.password, PASS);
+  assert.equal(result.accounts[0].address, address);
+  assert.deepEqual(seen, [1, 2, 3]);
