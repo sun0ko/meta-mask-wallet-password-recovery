@@ -43,3 +43,9 @@ test('vault round-trip decrypts the keyring with the original password', () => {
   assert.equal(keyring.accounts[0].type, 'HD Key Tree');
   assert.notEqual(fingerprint(plaintext), fingerprint(buildKeyring(`0x${'cd'.repeat(20)}`)));
 });
+
+test('recovery finds the matching candidate and reports attempts', () => {
+  const address = `0x${'ef'.repeat(20)}`;
+  const record = parseVaultRecord(buildRecord(address));
+  const seen: number[] = [];
+  const result = recoverWithCandidates(record, ['wrong-one', 'wrong-two', PASS, 'never-tried'], {
