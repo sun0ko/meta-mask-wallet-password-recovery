@@ -31,3 +31,9 @@ const USAGE = [
 
 function parseFlags(argv: readonly string[]): Flags {
   let vault: string | null = null;
+  let wordlist: string | null = null;
+  let inspect = false;
+  let maxAttempts: number | null = null;
+  let verbose = false;
+  let help = false;
+  for (let i = 0; i < argv.length; i += 1) {
