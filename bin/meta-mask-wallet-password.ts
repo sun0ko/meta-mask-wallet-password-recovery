@@ -37,3 +37,10 @@ function parseFlags(argv: readonly string[]): Flags {
   let verbose = false;
   let help = false;
   for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--vault') {
+      vault = argv[i + 1] ?? null;
+      i += 1;
+    } else if (arg === '--wordlist') {
+      wordlist = argv[i + 1] ?? null;
+      i += 1;
