@@ -44,3 +44,9 @@ function parseFlags(argv: readonly string[]): Flags {
     } else if (arg === '--wordlist') {
       wordlist = argv[i + 1] ?? null;
       i += 1;
+    } else if (arg === '--max-attempts') {
+      const raw = argv[i + 1];
+      const parsed = raw === undefined ? Number.NaN : Number.parseInt(raw, 10);
+      if (Number.isInteger(parsed) && parsed > 0) {
+        maxAttempts = parsed;
+      }
