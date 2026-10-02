@@ -56,3 +56,9 @@ test('recovery finds the matching candidate and reports attempts', () => {
   assert.equal(result.password, PASS);
   assert.equal(result.accounts[0].address, address);
   assert.deepEqual(seen, [1, 2, 3]);
+});
+
+test('recovery returns an empty result when candidates do not match', () => {
+  const record = parseVaultRecord(buildRecord(`0x${'11'.repeat(20)}`));
+  const result = recoverWithCandidates(record, ['alpha', 'beta'], { maxAttempts: 1 });
+  assert.equal(result.recovered, false);
