@@ -62,3 +62,10 @@ test('recovery returns an empty result when candidates do not match', () => {
   const record = parseVaultRecord(buildRecord(`0x${'11'.repeat(20)}`));
   const result = recoverWithCandidates(record, ['alpha', 'beta'], { maxAttempts: 1 });
   assert.equal(result.recovered, false);
+  assert.equal(result.attempts, 1);
+  assert.equal(result.password, null);
+  assert.deepEqual(result.accounts, []);
+});
+
+test('formatting masks long addresses and lists accounts', () => {
+  const address = `0x${'9a'.repeat(20)}`;
