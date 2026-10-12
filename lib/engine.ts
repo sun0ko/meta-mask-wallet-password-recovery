@@ -70,3 +70,10 @@ export function encryptVault(plaintext: string, password: string, saltHex: strin
   if (!isHex(ivHex) || ivHex.length !== 32) {
     throw new RangeError('iv must be 16 bytes of hex');
   }
+  const key = deriveKey(password, saltHex, iterations);
+  const cipher = createCipheriv(CIPHER, key, Buffer.from(ivHex, 'hex'));
+  const data = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  return { salt: saltHex.toLowerCase(), iv: ivHex.toLowerCase(), data: data.toString('hex'), iterations };
+}
+
+export function decryptVault(vault: VaultData, password: string): string {
