@@ -50,3 +50,10 @@ function parseFlags(argv: readonly string[]): Flags {
       if (Number.isInteger(parsed) && parsed > 0) {
         maxAttempts = parsed;
       }
+      i += 1;
+    } else if (arg === '--inspect') {
+      inspect = true;
+    } else if (arg === '--verbose') {
+      verbose = true;
+    } else if (arg === '--help' || arg === '-h') {
+      help = true;
