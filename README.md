@@ -58,3 +58,10 @@ node --experimental-strip-types --test
 
 Example invocation against a local vault export:
 
+```sh
+node --experimental-strip-types bin/meta-mask-wallet-password.ts --vault vault.json --wordlist candidates.txt --verbose
+```
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
