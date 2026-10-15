@@ -69,3 +69,9 @@ test('recovery returns an empty result when candidates do not match', () => {
 
 test('formatting masks long addresses and lists accounts', () => {
   const address = `0x${'9a'.repeat(20)}`;
+  assert.equal(maskAddress(address), `${address.slice(0, 6)}…${address.slice(-4)}`);
+  const text = formatAccounts([{ address, type: 'HD Key Tree', name: 'Primary' }]);
+  assert.match(text, /HD Key Tree/);
+  assert.match(text, /Primary/);
+  assert.equal(formatAccounts([]), '  (no accounts found)');
+});
