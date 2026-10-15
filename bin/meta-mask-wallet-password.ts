@@ -57,3 +57,9 @@ function parseFlags(argv: readonly string[]): Flags {
       verbose = true;
     } else if (arg === '--help' || arg === '-h') {
       help = true;
+    }
+  }
+  return { vault, wordlist, inspect, maxAttempts, verbose, help };
+}
+
+function readCandidates(path: string): string[] {
