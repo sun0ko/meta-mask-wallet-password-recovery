@@ -63,3 +63,10 @@ function parseFlags(argv: readonly string[]): Flags {
 }
 
 function readCandidates(path: string): string[] {
+  return readFileSync(path, 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+
+function run(argv: readonly string[]): number {
