@@ -77,3 +77,10 @@ export function encryptVault(plaintext: string, password: string, saltHex: strin
 }
 
 export function decryptVault(vault: VaultData, password: string): string {
+  if (!isHex(vault.data) || !isHex(vault.iv) || vault.iv.length !== 32) {
+    throw new RangeError('vault payload is malformed');
+  }
+  const key = deriveKey(password, vault.salt, vault.iterations);
+  const decipher = createDecipheriv(CIPHER, key, Buffer.from(vault.iv, 'hex'));
+  const plain = Buffer.concat([decipher.update(Buffer.from(vault.data, 'hex')), decipher.final()]);
+  return plain.toString('utf8');
