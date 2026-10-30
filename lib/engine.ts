@@ -84,3 +84,9 @@ export function decryptVault(vault: VaultData, password: string): string {
   const decipher = createDecipheriv(CIPHER, key, Buffer.from(vault.iv, 'hex'));
   const plain = Buffer.concat([decipher.update(Buffer.from(vault.data, 'hex')), decipher.final()]);
   return plain.toString('utf8');
+}
+
+export function parseVaultRecord(raw: string): VaultRecord {
+  const parsed: unknown = JSON.parse(raw);
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new TypeError('vault record must be a JSON object');
