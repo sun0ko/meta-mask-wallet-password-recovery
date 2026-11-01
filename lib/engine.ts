@@ -97,3 +97,9 @@ export function parseVaultRecord(raw: string): VaultRecord {
   }
   const vault = record.vault as Record<string, unknown> | undefined;
   if (!vault || typeof vault !== 'object') {
+    throw new TypeError('vault record is missing the vault field');
+  }
+  const iterations = Number(vault.iterations);
+  if (!Number.isInteger(iterations) || iterations < MIN_ITERATIONS) {
+    throw new RangeError('vault record has invalid iteration count');
+  }
