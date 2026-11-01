@@ -90,3 +90,10 @@ export function parseVaultRecord(raw: string): VaultRecord {
   const parsed: unknown = JSON.parse(raw);
   if (typeof parsed !== 'object' || parsed === null) {
     throw new TypeError('vault record must be a JSON object');
+  }
+  const record = parsed as Record<string, unknown>;
+  if (typeof record.keyring !== 'string') {
+    throw new TypeError('vault record is missing the keyring field');
+  }
+  const vault = record.vault as Record<string, unknown> | undefined;
+  if (!vault || typeof vault !== 'object') {
