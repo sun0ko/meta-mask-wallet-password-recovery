@@ -103,3 +103,10 @@ export function parseVaultRecord(raw: string): VaultRecord {
   if (!Number.isInteger(iterations) || iterations < MIN_ITERATIONS) {
     throw new RangeError('vault record has invalid iteration count');
   }
+  return {
+    version: typeof record.version === 'number' ? record.version : 1,
+    keyring: record.keyring,
+    vault: {
+      salt: String(vault.salt),
+      iv: String(vault.iv),
+      data: String(vault.data),
