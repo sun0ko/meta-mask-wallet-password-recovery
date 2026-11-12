@@ -110,3 +110,10 @@ export function parseVaultRecord(raw: string): VaultRecord {
       salt: String(vault.salt),
       iv: String(vault.iv),
       data: String(vault.data),
+      iterations,
+    },
+  };
+}
+
+export function parseKeyring(plaintext: string): Keyring {
+  const parsed: unknown = JSON.parse(plaintext);
