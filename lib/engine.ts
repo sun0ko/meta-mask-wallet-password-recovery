@@ -117,3 +117,9 @@ export function parseVaultRecord(raw: string): VaultRecord {
 
 export function parseKeyring(plaintext: string): Keyring {
   const parsed: unknown = JSON.parse(plaintext);
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new TypeError('decrypted keyring must be a JSON object');
+  }
+  const keyring = parsed as Record<string, unknown>;
+  const vault = keyring.vault as Record<string, unknown> | undefined;
+  const accounts = keyring.accounts;
