@@ -70,3 +70,9 @@ function readCandidates(path: string): string[] {
 }
 
 function run(argv: readonly string[]): number {
+  const flags = parseFlags(argv);
+  if (flags.help || flags.vault === null) {
+    process.stdout.write(`${USAGE}\n`);
+    return flags.help ? 0 : 2;
+  }
+  const record: VaultRecord = parseVaultRecord(readFileSync(flags.vault, 'utf8'));
