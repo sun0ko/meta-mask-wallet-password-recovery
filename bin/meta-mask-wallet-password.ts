@@ -76,3 +76,10 @@ function run(argv: readonly string[]): number {
     return flags.help ? 0 : 2;
   }
   const record: VaultRecord = parseVaultRecord(readFileSync(flags.vault, 'utf8'));
+  if (flags.inspect) {
+    process.stdout.write(`${formatVaultSummary(record)}\n`);
+    return 0;
+  }
+  if (flags.wordlist === null) {
+    process.stderr.write('error: --wordlist is required unless --inspect is used\n');
+    return 2;
