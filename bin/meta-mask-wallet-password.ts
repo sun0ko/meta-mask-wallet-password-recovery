@@ -83,3 +83,9 @@ function run(argv: readonly string[]): number {
   if (flags.wordlist === null) {
     process.stderr.write('error: --wordlist is required unless --inspect is used\n');
     return 2;
+  }
+  const candidates = readCandidates(flags.wordlist);
+  const result: RecoverResult = recoverWithCandidates(record, candidates, {
+    maxAttempts: flags.maxAttempts ?? undefined,
+    onProgress: flags.verbose
+      ? (attempt, candidate) => process.stderr.write(`${formatProgress(attempt, candidate)}\n`)
