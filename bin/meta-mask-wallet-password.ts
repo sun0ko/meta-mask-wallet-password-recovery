@@ -89,3 +89,10 @@ function run(argv: readonly string[]): number {
     maxAttempts: flags.maxAttempts ?? undefined,
     onProgress: flags.verbose
       ? (attempt, candidate) => process.stderr.write(`${formatProgress(attempt, candidate)}\n`)
+      : undefined,
+  });
+  process.stdout.write(`${formatReport(record, result)}\n`);
+  return result.recovered ? 0 : 1;
+}
+
+process.exitCode = run(process.argv.slice(2));
