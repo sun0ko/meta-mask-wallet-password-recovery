@@ -123,3 +123,10 @@ export function parseKeyring(plaintext: string): Keyring {
   const keyring = parsed as Record<string, unknown>;
   const vault = keyring.vault as Record<string, unknown> | undefined;
   const accounts = keyring.accounts;
+  if (!vault || typeof vault !== 'object' || !Array.isArray(accounts)) {
+    throw new TypeError('decrypted keyring is missing vault or accounts');
+  }
+  const meta = vault.keyMetadata as Record<string, unknown> | undefined;
+  const params = meta?.params as Record<string, unknown> | undefined;
+  const normalized: KeyringAccount[] = accounts.map((entry) => {
+    const item = entry as Record<string, unknown>;
