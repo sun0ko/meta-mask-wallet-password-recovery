@@ -130,3 +130,9 @@ export function parseKeyring(plaintext: string): Keyring {
   const params = meta?.params as Record<string, unknown> | undefined;
   const normalized: KeyringAccount[] = accounts.map((entry) => {
     const item = entry as Record<string, unknown>;
+    return {
+      address: String(item.address ?? ''),
+      type: String(item.type ?? 'unknown'),
+      name: String(item.name ?? ''),
+    };
+  });
