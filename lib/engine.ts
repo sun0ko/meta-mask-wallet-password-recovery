@@ -136,3 +136,10 @@ export function parseKeyring(plaintext: string): Keyring {
       name: String(item.name ?? ''),
     };
   });
+  return {
+    vault: {
+      data: String(vault.data ?? ''),
+      iv: String(vault.iv ?? ''),
+      salt: String(vault.salt ?? ''),
+      keyMetadata: {
+        algorithm: String(meta?.algorithm ?? 'PBKDF2'),
