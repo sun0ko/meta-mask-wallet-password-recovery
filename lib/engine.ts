@@ -143,3 +143,9 @@ export function parseKeyring(plaintext: string): Keyring {
       salt: String(vault.salt ?? ''),
       keyMetadata: {
         algorithm: String(meta?.algorithm ?? 'PBKDF2'),
+        params: { iterations: Number(params?.iterations ?? 0) },
+      },
+    },
+    accounts: normalized,
+  };
+}
