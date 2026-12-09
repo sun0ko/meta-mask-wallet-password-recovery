@@ -149,3 +149,10 @@ export function parseKeyring(plaintext: string): Keyring {
     accounts: normalized,
   };
 }
+
+export function fingerprint(plaintext: string): string {
+  return createHash(DIGEST).update(plaintext, 'utf8').digest('hex').slice(0, 16);
+}
+
+export function recoverWithSource(record: VaultRecord, source: CandidateSource, options: RecoverOptions = {}): RecoverResult {
+  const limit = options.maxAttempts ?? Number.POSITIVE_INFINITY;
