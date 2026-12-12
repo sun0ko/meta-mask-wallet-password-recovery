@@ -156,3 +156,10 @@ export function fingerprint(plaintext: string): string {
 
 export function recoverWithSource(record: VaultRecord, source: CandidateSource, options: RecoverOptions = {}): RecoverResult {
   const limit = options.maxAttempts ?? Number.POSITIVE_INFINITY;
+  let attempts = 0;
+  while (attempts < limit) {
+    const candidate = source.next();
+    if (candidate === null) {
+      break;
+    }
+    attempts += 1;
