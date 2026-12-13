@@ -163,3 +163,9 @@ export function recoverWithSource(record: VaultRecord, source: CandidateSource, 
       break;
     }
     attempts += 1;
+    options.onProgress?.(attempts, candidate);
+    try {
+      const plaintext = decryptVault(record.vault, candidate);
+      const keyring = parseKeyring(plaintext);
+      return { recovered: true, attempts, password: candidate, accounts: keyring.accounts };
+    } catch {
