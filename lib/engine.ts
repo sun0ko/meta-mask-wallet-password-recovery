@@ -169,3 +169,10 @@ export function recoverWithSource(record: VaultRecord, source: CandidateSource, 
       const keyring = parseKeyring(plaintext);
       return { recovered: true, attempts, password: candidate, accounts: keyring.accounts };
     } catch {
+      continue;
+    }
+  }
+  return { recovered: false, attempts, password: null, accounts: [] };
+}
+
+export function recoverWithCandidates(record: VaultRecord, candidates: readonly string[], options: RecoverOptions = {}): RecoverResult {
