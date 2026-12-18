@@ -176,3 +176,9 @@ export function recoverWithSource(record: VaultRecord, source: CandidateSource, 
 }
 
 export function recoverWithCandidates(record: VaultRecord, candidates: readonly string[], options: RecoverOptions = {}): RecoverResult {
+  let index = 0;
+  const source: CandidateSource = {
+    next(): string | null {
+      if (index >= candidates.length) {
+        return null;
+      }
