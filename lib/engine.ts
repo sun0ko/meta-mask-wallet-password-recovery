@@ -182,3 +182,10 @@ export function recoverWithCandidates(record: VaultRecord, candidates: readonly 
       if (index >= candidates.length) {
         return null;
       }
+      const value = candidates[index];
+      index += 1;
+      return value;
+    },
+  };
+  return recoverWithSource(record, source, options);
+}
